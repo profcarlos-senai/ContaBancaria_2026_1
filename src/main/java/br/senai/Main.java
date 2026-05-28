@@ -27,14 +27,24 @@ public class Main {
             if (opcao == 1) {  // depósito
                 System.out.print("\nInsira o valor a ser depositado: ");
                 double valorDeposito = scanner.nextDouble();
-                saldo += valorDeposito;
-                System.out.println("Depósito realizado com sucesso!");
+                if(valorDeposito >= 0) {
+                    saldo += valorDeposito;
+                    System.out.println("Depósito realizado com sucesso!");
+                } else {
+                    System.out.println("Não é possível depositar valor zero ou negativo.");
+                }
 
             } else if (opcao == 2) { // saque
                 System.out.print("\nInsira o valor a ser sacado: " );
                 double valorSaque = scanner.nextDouble();
-                saldo -= valorSaque;
-                System.out.println("Saque realizado com sucesso!");
+                if (valorSaque <= 0) {
+                    System.out.println("Não é possível sacar valor zero ou negativo.");
+                } else if(valorSaque <= saldo) {
+                    saldo -= valorSaque;
+                    System.out.println("Saque realizado com sucesso!");
+                } else {
+                    System.out.println("Não é possível efetuar o saque - Saldo insuficiente.");
+                }
 
             } else if (opcao == 0) { // sair
                 System.out.println("Obrigado por utilizar o Banco Java. Até logo!");
